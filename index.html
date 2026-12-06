@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="简洁、易用的手机网页随机抽奖工具。">
+  <title>随机抽奖工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">抽</div>
+      <div>
+        <p class="eyebrow">SIMPLE DRAW</p>
+        <h1>随机抽奖</h1>
+      </div>
+      <span class="local-tag">本地运行</span>
+    </header>
+
+    <section class="panel setup-panel" aria-labelledby="setup-title">
+      <div class="section-heading">
+        <div>
+          <p class="step">STEP 01</p>
+          <h2 id="setup-title">参与名单</h2>
+        </div>
+        <span id="participantCount" class="count">0 人</span>
+      </div>
+      <label class="field-label" for="namesInput">每行输入一位参与者</label>
+      <textarea id="namesInput" rows="7" placeholder="例如：&#10;张三&#10;李四&#10;王五" spellcheck="false"></textarea>
+      <div class="toolbar">
+        <span class="hint">支持粘贴名单，自动去除空行</span>
+        <button id="clearBtn" class="text-button" type="button">清空名单</button>
+      </div>
+    </section>
+
+    <section class="panel draw-panel" aria-labelledby="draw-title">
+      <div class="section-heading">
+        <div>
+          <p class="step">STEP 02</p>
+          <h2 id="draw-title">抽奖设置</h2>
+        </div>
+      </div>
+      <div class="setting-row">
+        <label for="winnerCount">中奖人数</label>
+        <div class="number-control">
+          <button id="minusBtn" type="button" aria-label="减少中奖人数">−</button>
+          <input id="winnerCount" type="number" min="1" max="999" value="1" inputmode="numeric">
+          <button id="plusBtn" type="button" aria-label="增加中奖人数">＋</button>
+        </div>
+      </div>
+      <label class="toggle-row" for="noRepeat">
+        <span>
+          <strong>不重复中奖</strong>
+          <small>同一轮抽奖中，每人最多中奖一次</small>
+        </span>
+        <input id="noRepeat" type="checkbox" checked>
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <button id="drawBtn" class="primary-button" type="button">
+        <span>开始抽奖</span><span aria-hidden="true">↗</span>
+      </button>
+      <p id="status" class="status" role="status" aria-live="polite">添加参与名单后即可开始抽奖</p>
+    </section>
+
+    <section class="panel result-panel" aria-labelledby="result-title">
+      <div class="section-heading">
+        <div>
+          <p class="step">STEP 03</p>
+          <h2 id="result-title">中奖结果</h2>
+        </div>
+        <button id="copyBtn" class="text-button" type="button" disabled>复制结果</button>
+      </div>
+      <div id="results" class="results empty">
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <p>中奖名单将在这里显示</p>
+      </div>
+      <div class="result-actions">
+        <button id="resetBtn" class="secondary-button" type="button" disabled>清空结果</button>
+        <button id="redrawBtn" class="secondary-button" type="button" disabled>重新抽取</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>随机抽取 · 无需注册 · 数据仅保存在当前页面</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
